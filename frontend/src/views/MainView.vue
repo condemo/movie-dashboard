@@ -14,7 +14,7 @@ import MovieCard from '../components/MovieCard.vue';
         </div>
       </div>
       <div class="fixed bottom-4 w-screen">
-        <PaginationWidget class="" />
+        <PaginationWidget />
       </div>
     </div>
   </div>
