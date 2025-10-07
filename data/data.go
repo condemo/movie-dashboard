@@ -5,17 +5,19 @@ import (
 )
 
 type MediaData struct {
+	*dataFetcher
 	MediaList []types.MediaResume
-	fetcher   *dataFetcher
 }
 
 func NewMediaData() *MediaData {
+	// FIX: borrar
 	md := []types.MediaResume{{
 		Id:    1,
 		Title: "Test",
 	}}
+
 	return &MediaData{
-		MediaList: md,
-		fetcher:   &dataFetcher{},
+		newDataFetcher(),
+		md,
 	}
 }

@@ -35,3 +35,15 @@ func (a *App) Greet(name string) string {
 func (a *App) GetData() []types.MediaResume {
 	return a.mediaData.MediaList
 }
+
+// TODO: Mejorar error handling
+func (a *App) UpdateData(offset, limit int) []types.MediaResume {
+	data, err := a.mediaData.Fetch(offset, limit)
+	if err != nil {
+		fmt.Println("error => ", err)
+		return nil
+	}
+	a.mediaData.MediaList = data
+
+	return a.mediaData.MediaList
+}
