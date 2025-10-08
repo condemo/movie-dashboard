@@ -6,10 +6,14 @@ export function GetData() {
   return window['go']['main']['App']['GetData']();
 }
 
+export function GetItemsPerPage() {
+  return window['go']['main']['App']['GetItemsPerPage']();
+}
+
 export function Greet(arg1) {
   return window['go']['main']['App']['Greet'](arg1);
 }
 
-export function UpdateData(arg1, arg2) {
-  return window['go']['main']['App']['UpdateData'](arg1, arg2);
+export function UpdateData(arg1) {
+  return window['go']['main']['App']['UpdateData'](arg1);
 }
