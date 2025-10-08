@@ -10,14 +10,16 @@ import (
 
 // App struct
 type App struct {
-	mediaData *data.MediaData
-	ctx       context.Context
+	mediaData  *data.MediaData
+	ctx        context.Context
+	mediaLimit int
 }
 
 // NewApp creates a new App application struct
 func NewApp() *App {
 	return &App{
-		mediaData: data.NewMediaData(),
+		mediaData:  data.NewMediaData(),
+		mediaLimit: 32,
 	}
 }
 
@@ -25,6 +27,8 @@ func NewApp() *App {
 // so we can call the runtime methods
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
+	// initialization
+	_ = a.UpdateData(0)
 }
 
 // Greet returns a greeting for the given name
@@ -37,8 +41,8 @@ func (a *App) GetData() []types.MediaResume {
 }
 
 // TODO: Mejorar error handling
-func (a *App) UpdateData(offset, limit int) []types.MediaResume {
-	data, err := a.mediaData.Fetch(offset, limit)
+func (a *App) UpdateData(offset int) []types.MediaResume {
+	data, err := a.mediaData.Fetch(offset, a.mediaLimit)
 	if err != nil {
 		fmt.Println("error => ", err)
 		return nil
@@ -46,4 +50,8 @@ func (a *App) UpdateData(offset, limit int) []types.MediaResume {
 	a.mediaData.MediaList = data
 
 	return a.mediaData.MediaList
+}
+
+func (a *App) GetItemsPerPage() int {
+	return a.mediaLimit
 }
