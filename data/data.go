@@ -10,14 +10,8 @@ type MediaData struct {
 }
 
 func NewMediaData() *MediaData {
-	// FIX: borrar
-	md := []types.MediaResume{{
-		Id:    1,
-		Title: "Test",
-	}}
-
 	return &MediaData{
 		newDataFetcher(),
-		md,
+		[]types.MediaResume{},
 	}
 }

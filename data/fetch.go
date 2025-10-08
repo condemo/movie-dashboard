@@ -32,6 +32,7 @@ func (df *dataFetcher) Fetch(offset, limit int) ([]types.MediaResume, error) {
 	q := req.URL.Query()
 	q.Add("limit", l)
 	q.Add("offset", off)
+	req.URL.RawQuery = q.Encode()
 
 	res, err := df.client.Do(req)
 	if err != nil {
