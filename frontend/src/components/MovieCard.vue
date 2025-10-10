@@ -19,8 +19,9 @@ defineProps({
       <h2 class="card-title mx-auto underline decoration-accent">{{ media?.title }}</h2>
       <p>{{
         media?.description
-          ? media?.description.substring(0, 150) + " ..."
-          : "" }}</p>
+          ? media?.description.substring(0, 150) + "..."
+          : ""
+      }}</p>
     </div>
   </div>
 </template>
