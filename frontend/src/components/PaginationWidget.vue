@@ -8,10 +8,9 @@ const { currentPage: page } = storeToRefs(coreStore)
 
 <template>
   <div class="join mx-auto mt-2">
-    <button class="join-item btn" @click="page--">«</button>
-    <button v-for="(n, i) in 4" :key="i" class="join-item btn" :class="page + 1 === n ? 'btn-active' : ''"
-      @click="page = n - 1">{{ n
-      }}</button>
+    <button class="join-item btn" :class="page === 0 ? 'btn-disabled' : ''"
+      @click="page > 0 ? page-- : page = page">«</button>
+    <button class="join-item btn">{{ page + 1 }}</button>
     <button class="join-item btn" @click="page++">»</button>
   </div>
 </template>
