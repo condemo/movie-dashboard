@@ -11,10 +11,8 @@ export const useCoreStore = defineStore('core', () => {
     return currentPage.value * itemsPerPage.value
   })
 
-  // TODO: borrar
-  watch(() => currentPage.value, () => {
-    console.log(currentPage.value)
-    console.log(mediaOffset.value)
+  watch(() => currentPage.value, async () => {
+    await updateData()
   })
 
   const initialSetup = async () => {
@@ -29,6 +27,8 @@ export const useCoreStore = defineStore('core', () => {
 
   const updateData = async () => {
     mediaList.value = await UpdateData(mediaOffset.value)
+    // TODO: borrar
+    console.log(mediaList.value)
   }
 
   return {

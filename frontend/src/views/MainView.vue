@@ -10,7 +10,6 @@ const { mediaList } = storeToRefs(coreStore)
 
 const updateData = async () => {
   await coreStore.updateData()
-  console.log(mediaList.value)
 }
 
 </script>
