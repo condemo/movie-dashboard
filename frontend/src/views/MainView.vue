@@ -8,17 +8,12 @@ import { storeToRefs } from 'pinia';
 const coreStore = useCoreStore()
 const { mediaList } = storeToRefs(coreStore)
 
-const updateData = async () => {
-  await coreStore.updateData()
-}
-
 </script>
 
 <template>
   <div>
     <NavMenu />
     <div class="flex flex-col mx-auto text-center h-screen p-3">
-      <button class="btn btn-primary mb-3" @click="updateData()">TEST</button>
       <div class="flex flex-wrap justify-center scroll-smooth space-x-4 space-y-4">
         <div v-for="(media, index) in mediaList" :key="index">
           <MovieCard :media="media" />
