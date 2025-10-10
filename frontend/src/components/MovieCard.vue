@@ -1,15 +1,23 @@
 <script setup lang="ts">
+import { PropType } from 'vue';
+import { types } from '../../wailsjs/go/models';
 
+defineProps({
+  media: { type: Object as PropType<types.MediaResume> }
+})
 </script>
 
 <template>
   <div class="card bg-base-100 image-full w-50 h-80 shadow-sm">
     <figure>
-      <img src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp" alt="Shoes" />
+      <img :src="media?.thumbnail" :alt="media?.title" />
     </figure>
     <div class="card-body">
-      <h2 class="card-title">Card Title</h2>
-      <p>A card component has a figure, a body part, and inside body there are title and actions parts</p>
+      <h2 class="card-title mx-auto underline decoration-accent">{{ media?.title }}</h2>
+      <p>{{
+        media?.description
+          ? media?.description.substring(0, 150) + " ..."
+          : "" }}</p>
     </div>
   </div>
 </template>
