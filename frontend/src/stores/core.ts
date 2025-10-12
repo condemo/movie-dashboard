@@ -35,8 +35,6 @@ export const useCoreStore = defineStore('core', () => {
 
   const updateData = async () => {
     mediaList.value = await UpdateData(mediaOffset.value)
-    // TODO: borrar
-    console.log(mediaList.value)
   }
 
   return {

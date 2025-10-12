@@ -12,7 +12,6 @@ const { mediaList } = storeToRefs(coreStore)
 const detailsModal = ref<boolean>(false)
 
 const swapDetails = (mode: boolean) => {
-  console.log("clicked")
   detailsModal.value = mode
 }
 

@@ -20,7 +20,6 @@ func newDataFetcher() *dataFetcher {
 	}
 }
 
-// TODO:
 func (df *dataFetcher) Fetch(offset, limit int) ([]types.MediaResume, error) {
 	req, err := http.NewRequest("GET", os.Getenv("BACK_URL")+"/movie", nil)
 	if err != nil {
