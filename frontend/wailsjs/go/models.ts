@@ -1,5 +1,45 @@
 export namespace types {
 	
+	export class Media {
+	    id?: number;
+	    type?: string;
+	    title?: string;
+	    year?: number;
+	    firstAir?: number;
+	    genres?: string;
+	    seasons?: number;
+	    caps?: number;
+	    description?: string;
+	    rating?: number;
+	    runtime?: number;
+	    image?: string;
+	    fav?: boolean;
+	    viewed?: boolean;
+	    thumbnail?: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new Media(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
+	        this.type = source["type"];
+	        this.title = source["title"];
+	        this.year = source["year"];
+	        this.firstAir = source["firstAir"];
+	        this.genres = source["genres"];
+	        this.seasons = source["seasons"];
+	        this.caps = source["caps"];
+	        this.description = source["description"];
+	        this.rating = source["rating"];
+	        this.runtime = source["runtime"];
+	        this.image = source["image"];
+	        this.fav = source["fav"];
+	        this.viewed = source["viewed"];
+	        this.thumbnail = source["thumbnail"];
+	    }
+	}
 	export class MediaResume {
 	    id?: number;
 	    type?: string;

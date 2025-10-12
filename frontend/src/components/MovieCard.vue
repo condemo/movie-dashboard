@@ -1,18 +1,28 @@
 <script setup lang="ts">
 import { PropType, ref } from 'vue';
 import { types } from '../../wailsjs/go/models';
+import { useCoreStore } from '../stores/core';
+import { storeToRefs } from 'pinia';
 
+const coreStore = useCoreStore()
+const { selectedMediaID } = storeToRefs(coreStore)
 const mouseHover = ref<boolean>(false)
 
-defineProps({
+const props = defineProps({
   media: { type: Object as PropType<types.MediaResume> },
   i: { type: Number },
 })
+const emits = defineEmits(['open-modal'])
+const selectMedia = () => {
+  selectedMediaID.value = props.media?.id
+  emits('open-modal', true)
+
+}
 </script>
 
 <template>
   <div class="card bg-base-100 w-50 h-64 shadow-sm" :class="mouseHover ? 'image-full' : ''"
-    @mouseenter="mouseHover = true" @mouseleave="mouseHover = false" @click="$emit('open-modal', true)">
+    @mouseenter="mouseHover = true" @mouseleave="mouseHover = false" @click="selectMedia">
     <figure>
       <img class="object-contain" :src="media?.thumbnail" :alt="media?.title" />
     </figure>

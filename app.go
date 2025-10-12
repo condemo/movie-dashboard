@@ -55,3 +55,16 @@ func (a *App) UpdateData(offset int) []types.MediaResume {
 func (a *App) GetItemsPerPage() int {
 	return a.mediaLimit
 }
+
+func (a *App) GetSelectedData() *types.Media {
+	return a.mediaData.SelectedMedia
+}
+
+func (a *App) UpdateSelectedMedia(id int64) *types.Media {
+	m, err := a.mediaData.GetMedia(id)
+	if err != nil {
+		fmt.Println("error => ", err)
+	}
+	a.mediaData.SelectedMedia = &m
+	return a.GetSelectedData()
+}

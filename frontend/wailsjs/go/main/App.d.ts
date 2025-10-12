@@ -6,6 +6,10 @@ export function GetData():Promise<Array<types.MediaResume>>;
 
 export function GetItemsPerPage():Promise<number>;
 
+export function GetSelectedData():Promise<types.Media>;
+
 export function Greet(arg1:string):Promise<string>;
 
 export function UpdateData(arg1:number):Promise<Array<types.MediaResume>>;
+
+export function UpdateSelectedMedia(arg1:number):Promise<types.Media>;
