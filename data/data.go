@@ -6,12 +6,14 @@ import (
 
 type MediaData struct {
 	*dataFetcher
-	MediaList []types.MediaResume
+	MediaList     []types.MediaResume
+	SelectedMedia *types.Media
 }
 
 func NewMediaData() *MediaData {
 	return &MediaData{
 		newDataFetcher(),
 		[]types.MediaResume{},
+		nil,
 	}
 }

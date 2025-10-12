@@ -2,6 +2,7 @@ package data
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"os"
 	"strconv"
@@ -47,4 +48,26 @@ func (df *dataFetcher) Fetch(offset, limit int) ([]types.MediaResume, error) {
 	}
 
 	return ml, nil
+}
+
+func (df *dataFetcher) GetMedia(id int64) (types.Media, error) {
+	var m types.Media
+	url := fmt.Sprintf("%s/movie/%d", os.Getenv("BACK_URL"), id)
+	req, err := http.NewRequest("GET", url, nil)
+	if err != nil {
+		return m, err
+	}
+
+	res, err := df.client.Do(req)
+	if err != nil {
+		return m, err
+	}
+	defer res.Body.Close()
+
+	err = json.NewDecoder(res.Body).Decode(&m)
+	if err != nil {
+		return m, err
+	}
+
+	return m, nil
 }
