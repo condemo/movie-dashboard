@@ -21,7 +21,7 @@ const selectMedia = () => {
 </script>
 
 <template>
-  <div class="card bg-base-100 w-50 h-64 shadow-sm" :class="mouseHover ? 'image-full' : ''"
+  <div class="card bg-base-100 w-50 h-64 shadow-sm hover:cursor-pointer" :class="mouseHover ? 'image-full' : ''"
     @mouseenter="mouseHover = true" @mouseleave="mouseHover = false" @click="selectMedia">
     <figure>
       <img class="object-contain" :src="media?.thumbnail" :alt="media?.title" />
