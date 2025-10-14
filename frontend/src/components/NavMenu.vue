@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ThemeToggle from './ThemeToggle.vue';
 import { storeToRefs } from 'pinia';
 import { useCoreStore } from '../stores/core';
 
@@ -27,6 +28,9 @@ const { mediaTotalCount } = storeToRefs(coreStore)
       </div>
       <div class="flex-1">
         <a class="btn btn-ghost text-xl">Movie Dashboard</a>
+      </div>
+      <div class="flex-none">
+        <ThemeToggle />
       </div>
       <div class="flex-none">
         <button class="btn btn-ghost w-32">
