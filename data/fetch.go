@@ -70,3 +70,24 @@ func (df *dataFetcher) GetMedia(id int64) (types.Media, error) {
 
 	return m, nil
 }
+
+func (df *dataFetcher) GetTotalCount() (int64, error) {
+	type count struct {
+		Count int64 `json:"count"`
+	}
+	var t count
+	req, err := http.NewRequest("GET", os.Getenv("BACK_URL")+"/movie/count", nil)
+	if err != nil {
+		return 0, err
+	}
+
+	res, err := df.client.Do(req)
+	if err != nil {
+		return 0, err
+	}
+	defer res.Body.Close()
+
+	err = json.NewDecoder(res.Body).Decode(&t)
+
+	return t.Count, nil
+}

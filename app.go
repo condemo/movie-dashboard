@@ -68,3 +68,14 @@ func (a *App) UpdateSelectedMedia(id int64) *types.Media {
 	a.mediaData.SelectedMedia = &m
 	return a.GetSelectedData()
 }
+
+func (a *App) GetTotalMediaCount() int64 {
+	var count int64
+	count, err := a.mediaData.GetTotalCount()
+	if err != nil {
+		fmt.Println("error -> ", err)
+		return 0
+	}
+
+	return count
+}

@@ -14,6 +14,10 @@ export function GetSelectedData() {
   return window['go']['main']['App']['GetSelectedData']();
 }
 
+export function GetTotalMediaCount() {
+  return window['go']['main']['App']['GetTotalMediaCount']();
+}
+
 export function Greet(arg1) {
   return window['go']['main']['App']['Greet'](arg1);
 }
