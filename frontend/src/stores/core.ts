@@ -14,7 +14,7 @@ export const useCoreStore = defineStore('core', () => {
     return currentPage.value * itemsPerPage.value
   })
   const totalPages = computed(() => {
-    return mediaTotalCount.value / itemsPerPage.value
+    return Math.floor(mediaTotalCount.value / itemsPerPage.value)
   })
 
   watch(() => currentPage.value, async () => {
