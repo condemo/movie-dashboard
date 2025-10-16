@@ -91,3 +91,36 @@ func (df *dataFetcher) GetTotalCount() (int64, error) {
 
 	return t.Count, nil
 }
+
+func (df *dataFetcher) GetMediaFiltered(f types.Filter, offset int) ([]types.MediaResume, error) {
+	req, err := http.NewRequest("GET", os.Getenv("BACK_URL")+"/movie", nil)
+	if err != nil {
+		return nil, err
+	}
+
+	off := strconv.FormatInt(int64(offset), 10)
+
+	q := req.URL.Query()
+	q.Add("offset", off)
+
+	if f.Fav {
+		q.Add("filter", "fav")
+	} else if f.Viewed {
+		q.Add("filter", "viewed")
+	}
+	req.URL.RawQuery = q.Encode()
+
+	res, err := df.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer res.Body.Close()
+
+	ml := make([]types.MediaResume, 50)
+	err = json.NewDecoder(res.Body).Decode(&ml)
+	if err != nil {
+		return nil, err
+	}
+
+	return ml, nil
+}

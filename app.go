@@ -79,3 +79,13 @@ func (a *App) GetTotalMediaCount() int64 {
 
 	return count
 }
+
+func (a *App) GetMediaFiltered(f types.Filter, offset int) []types.MediaResume {
+	mr, err := a.mediaData.GetMediaFiltered(f, offset)
+	if err != nil {
+		fmt.Println("error -> ", err)
+	}
+	a.mediaData.MediaList = mr
+
+	return a.mediaData.MediaList
+}

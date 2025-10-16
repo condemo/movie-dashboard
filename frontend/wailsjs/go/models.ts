@@ -1,5 +1,19 @@
 export namespace types {
 	
+	export class Filter {
+	    Fav: boolean;
+	    Viewed: boolean;
+	
+	    static createFrom(source: any = {}) {
+	        return new Filter(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.Fav = source["Fav"];
+	        this.Viewed = source["Viewed"];
+	    }
+	}
 	export class Media {
 	    id?: number;
 	    type?: string;

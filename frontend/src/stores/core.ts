@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
-import { computed, ref, watch } from "vue";
+import { computed, reactive, ref, watch } from "vue";
 import { types } from "../../wailsjs/go/models";
-import { GetData, GetItemsPerPage, UpdateData, UpdateSelectedMedia, GetTotalMediaCount } from "../../wailsjs/go/main/App";
+import { GetData, GetItemsPerPage, UpdateData, UpdateSelectedMedia, GetTotalMediaCount, GetMediaFiltered } from "../../wailsjs/go/main/App";
 
 export const useCoreStore = defineStore('core', () => {
   const mediaList = ref<types.MediaResume[] | undefined>(undefined)
@@ -10,6 +10,10 @@ export const useCoreStore = defineStore('core', () => {
   const selectedMediaID = ref<number>()
   const selectedMedia = ref<types.Media | undefined>(undefined)
   const mediaTotalCount = ref<number>(0)
+  const filter = reactive<types.Filter>({
+    Fav: false,
+    Viewed: false
+  })
   const mediaOffset = computed(() => {
     return currentPage.value * itemsPerPage.value
   })
@@ -24,6 +28,14 @@ export const useCoreStore = defineStore('core', () => {
   watch(() => selectedMediaID.value, async () => {
     if (selectedMediaID.value) {
       selectedMedia.value = await UpdateSelectedMedia(selectedMediaID.value)
+    }
+  })
+
+  watch(filter, async () => {
+    if (filter.Fav || filter.Viewed) {
+      mediaList.value = await GetMediaFiltered(filter, 0)
+    } else {
+      mediaList.value = await UpdateData(mediaOffset.value)
     }
   })
 
@@ -46,6 +58,7 @@ export const useCoreStore = defineStore('core', () => {
     currentPage,
     mediaList,
     mediaOffset,
+    filter,
     selectedMediaID,
     selectedMedia,
     mediaTotalCount,

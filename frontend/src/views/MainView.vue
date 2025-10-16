@@ -8,7 +8,7 @@ import { storeToRefs } from 'pinia';
 import { ref } from 'vue';
 
 const coreStore = useCoreStore()
-const { mediaList } = storeToRefs(coreStore)
+const { mediaList, filter } = storeToRefs(coreStore)
 const detailsModal = ref<boolean>(false)
 
 const swapDetails = (mode: boolean) => {
@@ -28,7 +28,7 @@ const swapDetails = (mode: boolean) => {
         </div>
       </div>
       <div class="fixed bottom-4 w-screen">
-        <PaginationWidget />
+        <PaginationWidget v-show="!filter.Fav && !filter.Viewed" />
       </div>
     </div>
   </div>

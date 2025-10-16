@@ -29,3 +29,8 @@ type MediaResume struct {
 	Viewed      bool   `json:"viewed,omitempty"`
 	Rating      int32  `json:"rating,omitempty"`
 }
+
+type Filter struct {
+	Fav    bool
+	Viewed bool
+}

@@ -10,6 +10,10 @@ export function GetItemsPerPage() {
   return window['go']['main']['App']['GetItemsPerPage']();
 }
 
+export function GetMediaFiltered(arg1, arg2) {
+  return window['go']['main']['App']['GetMediaFiltered'](arg1, arg2);
+}
+
 export function GetSelectedData() {
   return window['go']['main']['App']['GetSelectedData']();
 }

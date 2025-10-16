@@ -6,6 +6,8 @@ export function GetData():Promise<Array<types.MediaResume>>;
 
 export function GetItemsPerPage():Promise<number>;
 
+export function GetMediaFiltered(arg1:types.Filter,arg2:number):Promise<Array<types.MediaResume>>;
+
 export function GetSelectedData():Promise<types.Media>;
 
 export function GetTotalMediaCount():Promise<number>;
