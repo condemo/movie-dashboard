@@ -15,6 +15,7 @@ type Media struct {
 	Image       string `json:"image,omitempty"`
 	Fav         bool   `json:"fav,omitempty"`
 	Viewed      bool   `json:"viewed,omitempty"`
+	Recomended  bool   `json:"recomended,omitempty"`
 	Thumbnail   string `json:"thumbnail,omitempty"`
 }
 
@@ -27,6 +28,7 @@ type MediaResume struct {
 	Thumbnail   string `json:"thumbnail,omitempty"`
 	Fav         bool   `json:"fav,omitempty"`
 	Viewed      bool   `json:"viewed,omitempty"`
+	Recomended  bool   `json:"recomended,omitempty"`
 	Rating      int32  `json:"rating,omitempty"`
 }
 

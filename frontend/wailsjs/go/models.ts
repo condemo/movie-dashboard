@@ -29,6 +29,7 @@ export namespace types {
 	    image?: string;
 	    fav?: boolean;
 	    viewed?: boolean;
+	    recomended?: boolean;
 	    thumbnail?: string;
 	
 	    static createFrom(source: any = {}) {
@@ -51,6 +52,7 @@ export namespace types {
 	        this.image = source["image"];
 	        this.fav = source["fav"];
 	        this.viewed = source["viewed"];
+	        this.recomended = source["recomended"];
 	        this.thumbnail = source["thumbnail"];
 	    }
 	}
@@ -63,6 +65,7 @@ export namespace types {
 	    thumbnail?: string;
 	    fav?: boolean;
 	    viewed?: boolean;
+	    recomended?: boolean;
 	    rating?: number;
 	
 	    static createFrom(source: any = {}) {
@@ -79,6 +82,7 @@ export namespace types {
 	        this.thumbnail = source["thumbnail"];
 	        this.fav = source["fav"];
 	        this.viewed = source["viewed"];
+	        this.recomended = source["recomended"];
 	        this.rating = source["rating"];
 	    }
 	}
