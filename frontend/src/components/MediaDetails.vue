@@ -1,9 +1,13 @@
 <script setup>
 import { storeToRefs } from 'pinia';
 import { useCoreStore } from '../stores/core';
+import { ref } from 'vue';
+import LoadingSpinner from './LoadingSpinner.vue';
 
 const coreStore = useCoreStore()
 const { selectedMedia: media } = storeToRefs(coreStore)
+const imgIsLoaded = ref(false)
+
 </script>
 
 <template>
@@ -11,7 +15,8 @@ const { selectedMedia: media } = storeToRefs(coreStore)
     <dialog id="my_modal_2" class="modal modal-open">
       <div class="modal-box rounded-3xl max-w-none w-1/2">
         <div v-if="media !== undefined" class="flex flex-col space-y-2">
-          <img :src="media.image" :alt="media.title">
+          <img @load="imgIsLoaded = true" :src="media.image" :alt="media.title" v-show="imgIsLoaded">
+          <LoadingSpinner v-show="!imgIsLoaded" />
           <h3 class="text-3xl font-bold text-primary">{{ media.title }}</h3>
           <p class="text-secondary">{{ media.genres }}</p>
           <div class="flex flex-row justify-baseline space-x-10">

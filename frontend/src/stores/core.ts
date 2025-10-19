@@ -27,6 +27,7 @@ export const useCoreStore = defineStore('core', () => {
 
   watch(() => selectedMediaID.value, async () => {
     if (selectedMediaID.value) {
+      selectedMedia.value = undefined
       selectedMedia.value = await UpdateSelectedMedia(selectedMediaID.value)
     }
   })
