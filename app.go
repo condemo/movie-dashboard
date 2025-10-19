@@ -89,3 +89,13 @@ func (a *App) GetMediaFiltered(f types.Filter, offset int) []types.MediaResume {
 
 	return a.mediaData.MediaList
 }
+
+func (a *App) GetUpdateDate() string {
+	date, err := a.mediaData.GetUpdateDate()
+	if err != nil {
+		fmt.Println("'GetUpdateDate' error => ", err)
+		return "something went wrong"
+	}
+	fmt.Println("lastupdatedate=>", date)
+	return date
+}

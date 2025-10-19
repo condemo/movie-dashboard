@@ -124,3 +124,26 @@ func (df *dataFetcher) GetMediaFiltered(f types.Filter, offset int) ([]types.Med
 
 	return ml, nil
 }
+
+func (df *dataFetcher) GetUpdateDate() (string, error) {
+	req, err := http.NewRequest("GET", os.Getenv("BACK_URL")+"/movie/last-update-date", nil)
+	if err != nil {
+		return "", err
+	}
+
+	res, err := df.client.Do(req)
+	if err != nil {
+		return "", err
+	}
+	defer res.Body.Close()
+
+	d := struct {
+		Date string `json:"lastUpdate"`
+	}{}
+	err = json.NewDecoder(res.Body).Decode(&d)
+	if err != nil {
+		return "", err
+	}
+
+	return d.Date, nil
+}

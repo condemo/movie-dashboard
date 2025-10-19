@@ -12,6 +12,8 @@ export function GetSelectedData():Promise<types.Media>;
 
 export function GetTotalMediaCount():Promise<number>;
 
+export function GetUpdateDate():Promise<string>;
+
 export function Greet(arg1:string):Promise<string>;
 
 export function UpdateData(arg1:number):Promise<Array<types.MediaResume>>;

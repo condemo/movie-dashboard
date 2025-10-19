@@ -22,6 +22,10 @@ export function GetTotalMediaCount() {
   return window['go']['main']['App']['GetTotalMediaCount']();
 }
 
+export function GetUpdateDate() {
+  return window['go']['main']['App']['GetUpdateDate']();
+}
+
 export function Greet(arg1) {
   return window['go']['main']['App']['Greet'](arg1);
 }
