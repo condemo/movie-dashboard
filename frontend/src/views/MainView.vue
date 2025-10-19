@@ -20,7 +20,6 @@ const swapDetails = (mode: boolean) => {
 <template>
   <div>
     <NavMenu />
-    <MediaDetails v-show="detailsModal" @close-modal="swapDetails" />
     <div class="flex flex-col mx-auto text-center h-screen p-3">
       <div class="flex flex-wrap justify-center scroll-smooth space-x-4 space-y-4">
         <div v-for="(media, index) in mediaList" :key="index">
@@ -30,6 +29,7 @@ const swapDetails = (mode: boolean) => {
       <div class="fixed bottom-4 w-screen">
         <PaginationWidget v-show="!filter.Fav && !filter.Viewed" />
       </div>
+      <MediaDetails v-if="detailsModal" @close-modal="swapDetails" />
     </div>
   </div>
 </template>
