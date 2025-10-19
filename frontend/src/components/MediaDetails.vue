@@ -9,7 +9,7 @@ const { selectedMedia: media } = storeToRefs(coreStore)
 <template>
   <div>
     <dialog id="my_modal_2" class="modal modal-open">
-      <div class="modal-box rounded-3xl">
+      <div class="modal-box rounded-3xl max-w-none w-1/2">
         <div v-if="media !== undefined" class="flex flex-col space-y-2">
           <img :src="media.image" :alt="media.title">
           <h3 class="text-3xl font-bold text-primary">{{ media.title }}</h3>
