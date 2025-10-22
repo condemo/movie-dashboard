@@ -4,6 +4,8 @@ go 1.23
 
 require github.com/wailsapp/wails/v2 v2.10.2
 
+require github.com/BurntSushi/toml v1.5.0
+
 require (
 	github.com/bep/debounce v1.2.1 // indirect
 	github.com/go-ole/go-ole v1.3.0 // indirect

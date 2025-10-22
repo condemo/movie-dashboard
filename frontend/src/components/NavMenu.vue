@@ -62,7 +62,6 @@ const changeFilter = (fav: boolean, viewed: boolean) => {
             <span class="text-xl">{{ mediaTotalCount }}</span>
           </button>
         </div>
-
         <span class="text-sm">Last Update: {{ lastUpdateDate }}</span>
       </div>
     </div>

@@ -2,6 +2,7 @@ package main
 
 import (
 	"embed"
+	"log"
 
 	"github.com/joho/godotenv"
 	"github.com/wailsapp/wails/v2"
@@ -13,12 +14,15 @@ import (
 var assets embed.FS
 
 func main() {
-	godotenv.Load()
+	err := godotenv.Load()
+	if err != nil {
+		log.Fatal(err)
+	}
 	// Create an instance of the app structure
 	app := NewApp()
 
 	// Create application with options
-	err := wails.Run(&options.App{
+	err = wails.Run(&options.App{
 		Title:  "Movie Dashboard",
 		Width:  1900,
 		Height: 1200,

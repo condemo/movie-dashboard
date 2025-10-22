@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 
+	_ "movie-dashboard/config"
 	"movie-dashboard/data"
 	"movie-dashboard/types"
 )
@@ -27,7 +28,6 @@ func NewApp() *App {
 // so we can call the runtime methods
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
-	// initialization
 	_ = a.UpdateData(0)
 }
 

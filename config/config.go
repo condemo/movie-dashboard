@@ -1,0 +1,126 @@
+package config
+
+import (
+	"log"
+	"os"
+	"path"
+
+	"github.com/BurntSushi/toml"
+)
+
+type Config struct {
+	SelectedTheme Theme `toml:"theme"`
+}
+
+var defaultConfig = Config{
+	SelectedTheme: Night,
+}
+
+var MainConfig *Config
+
+func initConf() *Config {
+	c := &Config{}
+	f, err := os.Open(configFile)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	defer func() {
+		err := f.Close()
+		if err != nil {
+			log.Fatal(err)
+		}
+	}()
+
+	_, err = toml.NewDecoder(f).Decode(c)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	return c
+}
+
+// TODO:
+func (c *Config) Save() error {
+	f, err := os.Create(configFile)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		err = f.Close()
+		if err != nil {
+			log.Fatal(err)
+		}
+	}()
+
+	err = toml.NewEncoder(f).Encode(c)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+var (
+	configFolder string
+	configFile   string
+)
+
+func init() {
+	cFolder, err := os.UserConfigDir()
+	if err != nil {
+		log.Fatal("error loading user config dir -> ", err)
+	}
+
+	configFolder = path.Join(cFolder, os.Getenv("CONFIG_FOLDER"))
+	configFile = path.Join(configFolder, "config.toml")
+
+	err = checkFolder(configFolder)
+	if err != nil {
+		log.Fatal("error checking folder -> ", err)
+	}
+
+	err = checkFile(configFile)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	MainConfig = initConf()
+}
+
+type Theme string
+
+const (
+	Light Theme = "cupcake"
+	Night Theme = "business"
+)
+
+func checkFolder(f string) error {
+	if _, err := os.Stat(f); os.IsNotExist(err) {
+		err = os.Mkdir(f, os.FileMode(0o744))
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func checkFile(f string) error {
+	if _, err := os.Stat(f); os.IsNotExist(err) {
+		f, err := os.Create(f)
+		if err != nil {
+			return err
+		}
+		defer func() {
+			err := f.Close()
+			if err != nil {
+				log.Fatal(err)
+			}
+		}()
+
+		err = toml.NewEncoder(f).Encode(&defaultConfig)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
