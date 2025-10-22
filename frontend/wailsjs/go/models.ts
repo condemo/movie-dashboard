@@ -1,3 +1,20 @@
+export namespace config {
+	
+	export class Config {
+	    SelectedTheme: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new Config(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.SelectedTheme = source["SelectedTheme"];
+	    }
+	}
+
+}
+
 export namespace types {
 	
 	export class Filter {

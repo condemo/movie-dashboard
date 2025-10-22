@@ -3,8 +3,9 @@ package main
 import (
 	"context"
 	"fmt"
+	"log"
 
-	_ "movie-dashboard/config"
+	"movie-dashboard/config"
 	"movie-dashboard/data"
 	"movie-dashboard/types"
 )
@@ -98,4 +99,15 @@ func (a *App) GetUpdateDate() string {
 	}
 	fmt.Println("lastupdatedate=>", date)
 	return date
+}
+
+func (a *App) GetCurrentConfig() config.Config {
+	return *config.MainConfig
+}
+
+func (a *App) UpdateConfig(c config.Config) {
+	config.MainConfig = &c
+	if err := config.MainConfig.Save(); err != nil {
+		log.Fatal(err)
+	}
 }
