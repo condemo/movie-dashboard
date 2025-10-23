@@ -1,15 +1,19 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
 import { useConfigStore } from '../stores/config';
-import { ref, watch } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 
 const configStore = useConfigStore()
 const { config } = storeToRefs(configStore)
-const toggle = ref<boolean>(
-  config.value?.SelectedTheme === "business"
-    ? true
-    : false
-)
+
+onMounted(async () => {
+  await configStore.loadTheme()
+  toggle.value = config.value?.SelectedTheme === "cupcake"
+    ? false
+    : true
+})
+
+const toggle = ref<boolean>(false)
 
 watch(() => toggle.value, () => {
   if (config.value) {

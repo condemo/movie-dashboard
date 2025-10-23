@@ -32,11 +32,6 @@ func (a *App) startup(ctx context.Context) {
 	_ = a.UpdateData(0)
 }
 
-// Greet returns a greeting for the given name
-func (a *App) Greet(name string) string {
-	return fmt.Sprintf("Hello %s, It's show time!", name)
-}
-
 func (a *App) GetData() []types.MediaResume {
 	return a.mediaData.MediaList
 }
@@ -97,7 +92,6 @@ func (a *App) GetUpdateDate() string {
 		fmt.Println("'GetUpdateDate' error => ", err)
 		return "something went wrong"
 	}
-	fmt.Println("lastupdatedate=>", date)
 	return date
 }
 

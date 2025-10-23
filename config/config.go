@@ -6,6 +6,7 @@ import (
 	"path"
 
 	"github.com/BurntSushi/toml"
+	"github.com/joho/godotenv"
 )
 
 type Config struct {
@@ -40,7 +41,6 @@ func initConf() *Config {
 	return c
 }
 
-// TODO:
 func (c *Config) Save() error {
 	f, err := os.Create(configFile)
 	if err != nil {
@@ -66,6 +66,10 @@ var (
 )
 
 func init() {
+	err := godotenv.Load()
+	if err != nil {
+		log.Fatal(err)
+	}
 	cFolder, err := os.UserConfigDir()
 	if err != nil {
 		log.Fatal("error loading user config dir -> ", err)
