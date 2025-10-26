@@ -7,7 +7,7 @@ import { ref } from 'vue';
 type titles = "Todas" | "Favoritas" | "Vistas"
 
 const coreStore = useCoreStore()
-const { mediaTotalCount, filter, lastUpdateDate } = storeToRefs(coreStore)
+const { mediaTotalCount, filter, lastUpdateDate, nextUpdateDate } = storeToRefs(coreStore)
 const title = ref<titles>("Todas")
 
 const changeFilter = (fav: boolean, viewed: boolean) => {
@@ -62,7 +62,10 @@ const changeFilter = (fav: boolean, viewed: boolean) => {
             <span class="text-xl">{{ mediaTotalCount }}</span>
           </button>
         </div>
-        <span class="text-sm">Last Update: {{ lastUpdateDate }}</span>
+        <div class="flex flex-col">
+          <span class="text-sm">Last Update: {{ lastUpdateDate }}</span>
+          <span class="text-sm">Next Update: {{ nextUpdateDate }}</span>
+        </div>
       </div>
     </div>
   </div>

@@ -10,7 +10,7 @@ export const useCoreStore = defineStore('core', () => {
   const selectedMediaID = ref<number>()
   const selectedMedia = ref<types.Media | undefined>(undefined)
   const mediaTotalCount = ref<number>(0)
-  const lastUpdateDate = ref<string>("")
+  const lastUpdateRawDate = ref<number>(0)
   const filter = reactive<types.Filter>({
     Fav: false,
     Viewed: false
@@ -20,6 +20,22 @@ export const useCoreStore = defineStore('core', () => {
   })
   const totalPages = computed(() => {
     return Math.floor(mediaTotalCount.value / itemsPerPage.value)
+  })
+  const lastUpdateDate = computed(() => {
+    var date = new Date(lastUpdateRawDate.value * 1000)
+    var day = date.getUTCDate()
+    var month = date.getMonth() + 1
+    var year = date.getFullYear()
+    return day + '/' + month + '/' + year
+  })
+
+  const nextUpdateDate = computed(() => {
+    var date = new Date(lastUpdateRawDate.value * 1000)
+    var nextDate = new Date(date.getTime() + 10080 * 60000)
+    var day = nextDate.getUTCDate()
+    var month = nextDate.getMonth() + 1
+    var year = nextDate.getFullYear()
+    return day + '/' + month + '/' + year
   })
 
   watch(() => currentPage.value, async () => {
@@ -44,7 +60,7 @@ export const useCoreStore = defineStore('core', () => {
   const initialSetup = async () => {
     itemsPerPage.value = await GetItemsPerPage()
     mediaTotalCount.value = await GetTotalMediaCount()
-    lastUpdateDate.value = await GetUpdateDate()
+    lastUpdateRawDate.value = await GetUpdateDate()
     await getData()
   }
   initialSetup()
@@ -67,6 +83,7 @@ export const useCoreStore = defineStore('core', () => {
     mediaTotalCount,
     totalPages,
     lastUpdateDate,
+    nextUpdateDate,
     getData,
     updateData,
   }
