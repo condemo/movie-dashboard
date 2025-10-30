@@ -13,7 +13,8 @@ export const useCoreStore = defineStore('core', () => {
   const lastUpdateRawDate = ref<number>(0)
   const filter = reactive<types.Filter>({
     Fav: false,
-    Viewed: false
+    Viewed: false,
+    Recomended: false,
   })
   const mediaOffset = computed(() => {
     return currentPage.value * itemsPerPage.value
@@ -50,7 +51,7 @@ export const useCoreStore = defineStore('core', () => {
   })
 
   watch(filter, async () => {
-    if (filter.Fav || filter.Viewed) {
+    if (filter.Fav || filter.Viewed || filter.Recomended) {
       mediaList.value = await GetMediaFiltered(filter, 0)
     } else {
       mediaList.value = await UpdateData(mediaOffset.value)

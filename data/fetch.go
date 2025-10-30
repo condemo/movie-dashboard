@@ -39,7 +39,13 @@ func (df *dataFetcher) Fetch(offset, limit int) ([]types.MediaResume, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer res.Body.Close()
+
+	defer func() {
+		err = res.Body.Close()
+		if err != nil {
+			log.Fatal(err)
+		}
+	}()
 
 	ml := make([]types.MediaResume, limit)
 	err = json.NewDecoder(res.Body).Decode(&ml)
@@ -62,7 +68,13 @@ func (df *dataFetcher) GetMedia(id int64) (types.Media, error) {
 	if err != nil {
 		return m, err
 	}
-	defer res.Body.Close()
+
+	defer func() {
+		err = res.Body.Close()
+		if err != nil {
+			log.Fatal(err)
+		}
+	}()
 
 	err = json.NewDecoder(res.Body).Decode(&m)
 	if err != nil {
@@ -117,6 +129,8 @@ func (df *dataFetcher) GetMediaFiltered(f types.Filter, offset int) ([]types.Med
 		q.Add("filter", "fav")
 	} else if f.Viewed {
 		q.Add("filter", "viewed")
+	} else if f.Recomended {
+		q.Add("filter", "recomended")
 	}
 	req.URL.RawQuery = q.Encode()
 

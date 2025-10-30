@@ -4,19 +4,22 @@ import { storeToRefs } from 'pinia';
 import { useCoreStore } from '../stores/core';
 import { ref } from 'vue';
 
-type titles = "Todas" | "Favoritas" | "Vistas"
+type titles = "Todas" | "Favoritas" | "Vistas" | "Recomendadas"
 
 const coreStore = useCoreStore()
 const { mediaTotalCount, filter, lastUpdateDate, nextUpdateDate } = storeToRefs(coreStore)
 const title = ref<titles>("Todas")
 
-const changeFilter = (fav: boolean, viewed: boolean) => {
+const changeFilter = (fav: boolean, viewed: boolean, recomended: boolean) => {
   filter.value.Fav = fav
   filter.value.Viewed = viewed
+  filter.value.Recomended = recomended
   if (fav) {
     title.value = "Favoritas"
   } else if (viewed) {
     title.value = "Vistas"
+  } else if (recomended) {
+    title.value = "Recomendadas"
   } else {
     title.value = "Todas"
   }
@@ -35,10 +38,10 @@ const changeFilter = (fav: boolean, viewed: boolean) => {
             </svg>
           </div>
           <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
-            <li><a @click="changeFilter(false, false)">Todo</a></li>
-            <li><a @click="changeFilter(true, false)">Favoritos</a></li>
-            <li><a @click="changeFilter(false, true)">Vistos</a></li>
-            <li><a>Gus Recomended</a></li>
+            <li><a @click="changeFilter(false, false, false)">Todo</a></li>
+            <li><a @click="changeFilter(true, false, false)">Favoritos</a></li>
+            <li><a @click="changeFilter(false, true, false)">Vistos</a></li>
+            <li><a @click="changeFilter(false, false, true)">Gus Recomended</a></li>
           </ul>
         </div>
       </div>

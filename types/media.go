@@ -33,6 +33,7 @@ type MediaResume struct {
 }
 
 type Filter struct {
-	Fav    bool
-	Viewed bool
+	Fav        bool
+	Viewed     bool
+	Recomended bool
 }

@@ -27,7 +27,7 @@ const swapDetails = (mode: boolean) => {
         </div>
       </div>
       <div class="fixed bottom-4 w-screen">
-        <PaginationWidget v-show="!filter.Fav && !filter.Viewed" />
+        <PaginationWidget v-show="!filter.Fav && !filter.Viewed && !filter.Recomended" />
       </div>
       <MediaDetails v-if="detailsModal" @close-modal="swapDetails" />
     </div>
