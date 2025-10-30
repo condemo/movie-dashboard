@@ -3,6 +3,7 @@ package data
 import (
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"os"
 	"strconv"
@@ -85,9 +86,18 @@ func (df *dataFetcher) GetTotalCount() (int64, error) {
 	if err != nil {
 		return 0, err
 	}
-	defer res.Body.Close()
+
+	defer func() {
+		err = res.Body.Close()
+		if err != nil {
+			log.Fatal(err)
+		}
+	}()
 
 	err = json.NewDecoder(res.Body).Decode(&t)
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	return t.Count, nil
 }
@@ -114,7 +124,13 @@ func (df *dataFetcher) GetMediaFiltered(f types.Filter, offset int) ([]types.Med
 	if err != nil {
 		return nil, err
 	}
-	defer res.Body.Close()
+
+	defer func() {
+		err = res.Body.Close()
+		if err != nil {
+			log.Fatal(err)
+		}
+	}()
 
 	ml := make([]types.MediaResume, 50)
 	err = json.NewDecoder(res.Body).Decode(&ml)
@@ -135,7 +151,13 @@ func (df *dataFetcher) GetUpdateDate() (int64, error) {
 	if err != nil {
 		return 0, err
 	}
-	defer res.Body.Close()
+
+	defer func() {
+		err = res.Body.Close()
+		if err != nil {
+			log.Fatal(err)
+		}
+	}()
 
 	d := struct {
 		Date int64 `json:"lastUpdate"`
