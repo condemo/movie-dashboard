@@ -105,3 +105,20 @@ func (a *App) UpdateConfig(c config.Config) {
 		log.Fatal(err)
 	}
 }
+
+func (a *App) ModifySelectedMedia() bool {
+	md := types.MediaBooleans{
+		Id:         a.mediaData.SelectedMedia.Id,
+		Recomended: !a.mediaData.SelectedMedia.Recomended,
+		Fav:        a.mediaData.SelectedMedia.Fav,
+		Viewed:     a.mediaData.SelectedMedia.Viewed,
+	}
+
+	_, err := a.mediaData.UpdateMediaBooleans(md)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	a.mediaData.SelectedMedia.Recomended = !a.mediaData.SelectedMedia.Recomended
+	return true
+}

@@ -37,3 +37,10 @@ type Filter struct {
 	Viewed     bool
 	Recomended bool
 }
+
+type MediaBooleans struct {
+	Id         int64 `json:"id"`
+	Fav        bool  `json:"fav"`
+	Viewed     bool  `json:"viewed"`
+	Recomended bool  `json:"recomended"`
+}

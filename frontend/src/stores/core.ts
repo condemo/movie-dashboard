@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { computed, reactive, ref, watch } from "vue";
 import { types } from "../../wailsjs/go/models";
-import { GetData, GetItemsPerPage, UpdateData, UpdateSelectedMedia, GetTotalMediaCount, GetMediaFiltered, GetUpdateDate } from "../../wailsjs/go/main/App";
+import { GetData, GetItemsPerPage, UpdateData, UpdateSelectedMedia, GetTotalMediaCount, GetMediaFiltered, GetUpdateDate, ModifySelectedMedia } from "../../wailsjs/go/main/App";
 
 export const useCoreStore = defineStore('core', () => {
   const mediaList = ref<types.MediaResume[] | undefined>(undefined)
@@ -74,6 +74,14 @@ export const useCoreStore = defineStore('core', () => {
     mediaList.value = await UpdateData(mediaOffset.value)
   }
 
+  const updateRecomended = async () => {
+    if (await ModifySelectedMedia()) {
+      if (selectedMedia.value) {
+        selectedMedia.value.recomended = !selectedMedia.value.recomended
+      }
+    }
+  }
+
   return {
     currentPage,
     mediaList,
@@ -87,5 +95,6 @@ export const useCoreStore = defineStore('core', () => {
     nextUpdateDate,
     getData,
     updateData,
+    updateRecomended,
   }
 })

@@ -30,6 +30,10 @@ export function GetUpdateDate() {
   return window['go']['main']['App']['GetUpdateDate']();
 }
 
+export function ModifySelectedMedia() {
+  return window['go']['main']['App']['ModifySelectedMedia']();
+}
+
 export function UpdateConfig(arg1) {
   return window['go']['main']['App']['UpdateConfig'](arg1);
 }

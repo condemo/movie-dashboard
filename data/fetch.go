@@ -1,6 +1,7 @@
 package data
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -182,4 +183,32 @@ func (df *dataFetcher) GetUpdateDate() (int64, error) {
 	}
 
 	return d.Date, nil
+}
+
+// TODO:
+func (df *dataFetcher) UpdateMediaBooleans(m types.MediaBooleans) (types.Media, error) {
+	var media types.Media
+	body, err := json.Marshal(&m)
+	if err != nil {
+		return media, err
+	}
+	req, err := http.NewRequest("PUT", os.Getenv("BACK_URL")+"/movie/resume", bytes.NewBuffer(body))
+	if err != nil {
+		return media, err
+	}
+
+	res, err := df.client.Do(req)
+	if err != nil {
+		return media, nil
+	}
+	defer func() {
+		err = res.Body.Close()
+		if err != nil {
+			log.Fatal(err)
+		}
+	}()
+
+	err = json.NewDecoder(res.Body).Decode(&media)
+
+	return media, nil
 }
