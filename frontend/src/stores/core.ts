@@ -3,6 +3,8 @@ import { computed, reactive, ref, watch } from "vue";
 import { types } from "../../wailsjs/go/models";
 import { GetData, GetItemsPerPage, UpdateData, UpdateSelectedMedia, GetTotalMediaCount, GetMediaFiltered, GetUpdateDate, ModifySelectedMedia } from "../../wailsjs/go/main/App";
 
+type titles = "Todas" | "Favoritas" | "Vistas" | "Recomendadas"
+
 export const useCoreStore = defineStore('core', () => {
   const mediaList = ref<types.MediaResume[] | undefined>(undefined)
   const currentPage = ref<number>(0)
@@ -16,6 +18,7 @@ export const useCoreStore = defineStore('core', () => {
     Viewed: false,
     Recomended: false,
   })
+  const title = ref<titles>("Todas")
   const mediaOffset = computed(() => {
     return currentPage.value * itemsPerPage.value
   })
@@ -53,8 +56,18 @@ export const useCoreStore = defineStore('core', () => {
   watch(filter, async () => {
     if (filter.Fav || filter.Viewed || filter.Recomended) {
       mediaList.value = await GetMediaFiltered(filter, 0)
+      if (filter.Fav) {
+        title.value = "Favoritas"
+      } else if (filter.Viewed) {
+        title.value = "Vistas"
+      } else if (filter.Recomended) {
+        title.value = "Recomendadas"
+      } else {
+        title.value = "Todas"
+      }
     } else {
       mediaList.value = await UpdateData(mediaOffset.value)
+      title.value = "Todas"
     }
   })
 
@@ -82,11 +95,21 @@ export const useCoreStore = defineStore('core', () => {
     }
   }
 
+  const resetAll = async () => {
+    currentPage.value = 0
+    selectedMedia.value = undefined
+    filter.Fav = false
+    filter.Recomended = false
+    filter.Viewed = false
+    selectedMediaID.value = 0
+  }
+
   return {
     currentPage,
     mediaList,
     mediaOffset,
     filter,
+    title,
     selectedMediaID,
     selectedMedia,
     mediaTotalCount,
@@ -96,5 +119,6 @@ export const useCoreStore = defineStore('core', () => {
     getData,
     updateData,
     updateRecomended,
+    resetAll,
   }
 })

@@ -2,27 +2,14 @@
 import ThemeToggle from './ThemeToggle.vue';
 import { storeToRefs } from 'pinia';
 import { useCoreStore } from '../stores/core';
-import { ref } from 'vue';
-
-type titles = "Todas" | "Favoritas" | "Vistas" | "Recomendadas"
 
 const coreStore = useCoreStore()
-const { mediaTotalCount, filter, lastUpdateDate, nextUpdateDate } = storeToRefs(coreStore)
-const title = ref<titles>("Todas")
+const { mediaTotalCount, filter, lastUpdateDate, nextUpdateDate, title } = storeToRefs(coreStore)
 
 const changeFilter = (fav: boolean, viewed: boolean, recomended: boolean) => {
   filter.value.Fav = fav
   filter.value.Viewed = viewed
   filter.value.Recomended = recomended
-  if (fav) {
-    title.value = "Favoritas"
-  } else if (viewed) {
-    title.value = "Vistas"
-  } else if (recomended) {
-    title.value = "Recomendadas"
-  } else {
-    title.value = "Todas"
-  }
 }
 </script>
 
@@ -46,7 +33,7 @@ const changeFilter = (fav: boolean, viewed: boolean, recomended: boolean) => {
         </div>
       </div>
       <div class="flex-1">
-        <a class="btn btn-ghost text-xl">Movie Dashboard</a>
+        <a class="btn btn-ghost text-xl" @click="coreStore.resetAll">Movie Dashboard</a>
       </div>
       <div class="navbar-center">
         <h1 class="text-xl font-bold">{{ title }}</h1>
