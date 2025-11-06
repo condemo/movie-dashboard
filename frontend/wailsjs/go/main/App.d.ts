@@ -17,6 +17,8 @@ export function GetTotalMediaCount():Promise<number>;
 
 export function GetUpdateDate():Promise<number>;
 
+export function ModifyMediaByID(arg1:number):Promise<boolean>;
+
 export function ModifySelectedMedia():Promise<boolean>;
 
 export function UpdateConfig(arg1:config.Config):Promise<void>;

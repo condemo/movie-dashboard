@@ -122,3 +122,35 @@ func (a *App) ModifySelectedMedia() bool {
 	a.mediaData.SelectedMedia.Recomended = !a.mediaData.SelectedMedia.Recomended
 	return true
 }
+
+func (a *App) ModifyMediaByID(id int64) bool {
+	for i, media := range a.mediaData.MediaList {
+		if media.Id == id {
+			md := types.MediaBooleans{
+				Id:         id,
+				Recomended: !media.Recomended,
+				Fav:        media.Fav,
+				Viewed:     media.Viewed,
+			}
+
+			m, err := a.mediaData.UpdateMediaBooleans(md)
+			if err != nil {
+				log.Fatal(err)
+			}
+
+			a.mediaData.MediaList[i] = types.MediaResume{
+				Id:          m.Id,
+				Genres:      m.Genres,
+				Title:       m.Title,
+				Type:        m.Type,
+				Description: m.Description,
+				Thumbnail:   m.Thumbnail,
+				Rating:      m.Rating,
+				Viewed:      m.Viewed,
+				Fav:         m.Fav,
+				Recomended:  m.Recomended,
+			}
+		}
+	}
+	return true
+}
