@@ -18,6 +18,7 @@ const imgIsLoaded = ref(false)
           <img @load="imgIsLoaded = true" :src="media.image" :alt="media.title" v-show="imgIsLoaded">
           <LoadingSpinner v-show="!imgIsLoaded" />
           <h3 class="text-3xl font-bold text-primary">{{ media.title }}</h3>
+          <p class="text-2xl text-neutral-content">{{ media.type === 'movie' ? "Película" : "Serie" }}</p>
           <p class="text-secondary">{{ media.genres }}</p>
           <div class="flex flex-row justify-baseline mx-auto space-x-10">
             <p class="text-3xl">{{ media.year || media.firstAir }} </p>
