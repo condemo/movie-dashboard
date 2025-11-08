@@ -2,10 +2,13 @@ import { defineStore } from "pinia";
 import { computed, reactive, ref, watch } from "vue";
 import { types } from "../../wailsjs/go/models";
 import { GetData, GetItemsPerPage, UpdateData, UpdateSelectedMedia, GetTotalMediaCount, GetMediaFiltered, GetUpdateDate, ModifySelectedMedia, ModifyMediaByID } from "../../wailsjs/go/main/App";
+import { useConfigStore } from "./config";
+import { POSITION, TYPE } from "vue-toastification";
 
 type titles = "Todas" | "Favoritas" | "Vistas" | "Recomendadas"
 
 export const useCoreStore = defineStore('core', () => {
+  const configStore = useConfigStore()
   const mediaList = ref<types.MediaResume[] | undefined>(undefined)
   const currentPage = ref<number>(0)
   const itemsPerPage = ref<number>(32)
@@ -91,7 +94,14 @@ export const useCoreStore = defineStore('core', () => {
     if (await ModifySelectedMedia()) {
       if (selectedMedia.value) {
         selectedMedia.value.recomended = !selectedMedia.value.recomended
+        configStore.toast("Actualizado!", {
+          type: TYPE.SUCCESS,
+        })
       }
+    } else {
+      configStore.toast("Algo fué mal", {
+        type: TYPE.ERROR,
+      })
     }
   }
 
