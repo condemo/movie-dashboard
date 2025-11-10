@@ -94,6 +94,11 @@ export const useCoreStore = defineStore('core', () => {
     if (await ModifySelectedMedia()) {
       if (selectedMedia.value) {
         selectedMedia.value.recomended = !selectedMedia.value.recomended
+        mediaList.value?.forEach((value, index, array) => {
+          if (value.id === selectedMedia.value?.id) {
+            array[index].recomended = !array[index].recomended
+          }
+        })
         configStore.toast("Actualizado!", {
           type: TYPE.SUCCESS,
         })
