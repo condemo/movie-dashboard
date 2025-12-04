@@ -1,13 +1,15 @@
 package config
 
 import (
+	"flag"
 	"log"
 	"os"
 	"path"
 
 	"github.com/BurntSushi/toml"
-	"github.com/joho/godotenv"
 )
+
+var BACK_URL string = "http://192.168.3.54:"
 
 type Config struct {
 	SelectedTheme Theme `toml:"theme"`
@@ -66,16 +68,17 @@ var (
 )
 
 func init() {
-	err := godotenv.Load()
-	if err != nil {
-		log.Fatal(err)
-	}
+	port := flag.String("bport", "5200", "backend port")
+	flag.Parse()
+
+	BACK_URL = BACK_URL + *port
+
 	cFolder, err := os.UserConfigDir()
 	if err != nil {
 		log.Fatal("error loading user config dir -> ", err)
 	}
 
-	configFolder = path.Join(cFolder, os.Getenv("CONFIG_FOLDER"))
+	configFolder = path.Join(cFolder, "movie-dashboard")
 	configFile = path.Join(configFolder, "config.toml")
 
 	err = checkFolder(configFolder)

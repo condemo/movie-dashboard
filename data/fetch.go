@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"os"
 	"strconv"
 
+	"movie-dashboard/config"
 	"movie-dashboard/types"
 )
 
@@ -23,7 +23,7 @@ func newDataFetcher() *dataFetcher {
 }
 
 func (df *dataFetcher) Fetch(offset, limit int) ([]types.MediaResume, error) {
-	req, err := http.NewRequest("GET", os.Getenv("BACK_URL")+"/movie", nil)
+	req, err := http.NewRequest("GET", config.BACK_URL+"/movie", nil)
 	if err != nil {
 		return nil, err
 	}
@@ -59,7 +59,7 @@ func (df *dataFetcher) Fetch(offset, limit int) ([]types.MediaResume, error) {
 
 func (df *dataFetcher) GetMedia(id int64) (types.Media, error) {
 	var m types.Media
-	url := fmt.Sprintf("%s/movie/%d", os.Getenv("BACK_URL"), id)
+	url := fmt.Sprintf("%s/movie/%d", config.BACK_URL, id)
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
 		return m, err
@@ -90,7 +90,7 @@ func (df *dataFetcher) GetTotalCount() (int64, error) {
 		Count int64 `json:"count"`
 	}
 	var t count
-	req, err := http.NewRequest("GET", os.Getenv("BACK_URL")+"/movie/count", nil)
+	req, err := http.NewRequest("GET", config.BACK_URL+"/movie/count", nil)
 	if err != nil {
 		return 0, err
 	}
@@ -116,7 +116,7 @@ func (df *dataFetcher) GetTotalCount() (int64, error) {
 }
 
 func (df *dataFetcher) GetMediaFiltered(f types.Filter, offset int) ([]types.MediaResume, error) {
-	req, err := http.NewRequest("GET", os.Getenv("BACK_URL")+"/movie", nil)
+	req, err := http.NewRequest("GET", config.BACK_URL+"/movie", nil)
 	if err != nil {
 		return nil, err
 	}
@@ -157,7 +157,7 @@ func (df *dataFetcher) GetMediaFiltered(f types.Filter, offset int) ([]types.Med
 }
 
 func (df *dataFetcher) GetUpdateDate() (int64, error) {
-	req, err := http.NewRequest("GET", os.Getenv("BACK_URL")+"/movie/last-update-date", nil)
+	req, err := http.NewRequest("GET", config.BACK_URL+"/movie/last-update-date", nil)
 	if err != nil {
 		return 0, err
 	}
@@ -192,7 +192,7 @@ func (df *dataFetcher) UpdateMediaBooleans(m types.MediaBooleans) (types.Media, 
 	if err != nil {
 		return media, err
 	}
-	req, err := http.NewRequest("PUT", os.Getenv("BACK_URL")+"/movie/resume", bytes.NewBuffer(body))
+	req, err := http.NewRequest("PUT", config.BACK_URL+"/movie/resume", bytes.NewBuffer(body))
 	if err != nil {
 		return media, err
 	}

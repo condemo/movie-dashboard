@@ -1,4 +1,3 @@
 install:
-	@wails build -upx
-	@cp -r ./build/bin/movie-dashboard ~/software/moviehub-dashboard/
-	@cp -r ./.prod.env ~/.local/share/movie-dashboard/.env
+	@wails build -upx -tags webkit2_41
+	@sudo cp -r ./build/bin/movie-dashboard /usr/local/bin/movie-dashboard
